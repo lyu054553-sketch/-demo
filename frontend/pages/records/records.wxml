@@ -1,0 +1,215 @@
+<view class="records-page container">
+  <view class="record-page">
+    <view class="record-navbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="record-navbar-inner" style="height: {{navHeight}}px;">
+        <view class="record-nav-back" bindtap="goBack">‹</view>
+        <text class="record-nav-title">健康档案</text>
+        <view class="record-nav-space" style="width: {{capsuleWidth}}px;"></view>
+      </view>
+    </view>
+
+    <view class="record-content">
+      <view wx:if="{{isLoading}}" class="record-card record-loading-card">
+        <text class="record-loading-text">正在整理当前就诊人的档案记录...</text>
+      </view>
+
+      <view id="record-overview-anchor" class="record-card">
+        <text class="record-card-title">器官健康总览</text>
+        <text class="record-card-subtitle">当前查看：{{activePatientName}} · 最近更新：{{updatedAtText}}</text>
+
+        <view class="record-orbit-stage">
+          <view class="record-orbit-ring outer"></view>
+          <view class="record-orbit-ring inner"></view>
+          <image class="record-human-image" src="../../images/cellmarker/human.png" mode="aspectFit"></image>
+
+          <view
+            wx:for="{{orbitOrgans}}"
+            wx:key="id"
+            class="record-orbit-node {{item.id === selectedOrganId ? 'is-active' : ''}}"
+            style="{{item.nodeStyle}}"
+            bindtap="selectOrgan"
+            data-id="{{item.id}}"
+          >
+            <view class="record-orbit-inner" style="{{item.innerStyle}}">
+              <image class="record-orbit-image" src="{{item.image}}" mode="aspectFit"></image>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{selectedOrgan}}" class="record-card">
+        <view class="record-organ-head">
+          <view class="record-organ-info">
+            <view class="record-organ-icon-wrap">
+              <image class="record-organ-icon" src="{{selectedOrgan.image}}" mode="aspectFit"></image>
+            </view>
+            <view class="record-organ-copy">
+              <text class="record-organ-name">{{selectedOrgan.name}}</text>
+              <text class="record-organ-en">{{selectedOrgan.titleEn}}</text>
+            </view>
+          </view>
+          <view class="record-status-tag {{selectedOrgan.tagClass}}">{{selectedOrgan.levelText}}</view>
+        </view>
+
+        <view class="record-score-row">
+          <view class="record-score-main">
+            <view class="record-score-value-line">
+              <text class="record-score-number">{{selectedOrgan.healthScore}}</text>
+              <text class="record-score-total">/100</text>
+            </view>
+            <text class="record-score-label">健康评分</text>
+          </view>
+          <view class="record-score-side">
+            <view class="record-side-row">
+              <text class="record-side-label">较上次</text>
+              <text class="record-side-value {{selectedOrgan.deltaClass}}">{{selectedOrgan.deltaText}}</text>
+            </view>
+            <view class="record-side-row">
+              <text class="record-side-label">命中记录</text>
+              <text class="record-side-value">{{selectedOrgan.relatedVisitCount}} 次</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="record-score-bar">
+          <view class="record-score-pointer" style="left: {{selectedOrgan.pointerLeft}}%;"></view>
+        </view>
+        <view class="record-score-scale">
+          <text>0</text>
+          <text>40</text>
+          <text>70</text>
+          <text>100</text>
+        </view>
+        <view class="record-score-hint">
+          <text class="watch">需关注</text>
+          <text class="good">良好</text>
+        </view>
+
+        <view class="record-summary-section">
+          <text class="record-summary-title">状态摘要</text>
+          <text class="record-summary-text">{{selectedOrgan.summaryText}}</text>
+          <text class="record-summary-meta">相关历史记录 {{selectedOrgan.relatedVisitCount}} 次</text>
+        </view>
+
+        <view class="record-detail-button" bindtap="viewVisitDetail" data-organ-id="{{selectedOrgan.id}}">
+          查看器官详情
+          <text class="record-detail-arrow">›</text>
+        </view>
+      </view>
+
+      <view id="record-trend-anchor" class="record-card">
+        <view class="record-history-head">
+          <view>
+            <text class="record-card-title">器官趋势时间线</text>
+            <text class="record-card-subtitle">按时间展示当前选中器官相关的历次就诊与建议</text>
+          </view>
+          <text class="record-history-count">{{selectedOrganTimeline.length}} 次</text>
+        </view>
+
+        <view wx:if="{{selectedOrganTimeline.length === 0}}" class="record-empty-box">
+          当前器官还没有匹配到历史就诊记录，后续记录后会自动出现在这里。
+        </view>
+
+        <view wx:for="{{selectedOrganTimeline}}" wx:key="id" class="record-history-item">
+          <view class="record-history-top">
+            <text class="record-history-date">{{item.created_at}}</text>
+            <text class="record-history-status">{{item.status}}</text>
+          </view>
+          <text class="record-history-title">主诉：{{item.complaint}}</text>
+          <text wx:if="{{item.duration}}" class="record-history-line">持续时间：{{item.duration}}</text>
+          <text wx:if="{{item.symptomsText}}" class="record-history-line">症状：{{item.symptomsText}}</text>
+          <text wx:if="{{item.mainIssue}}" class="record-history-line">主要问题：{{item.mainIssue}}</text>
+          <text wx:if="{{item.relatedOrgansText}}" class="record-history-line">相关器官：{{item.relatedOrgansText}}</text>
+
+          <view wx:if="{{item.doctorAdvice.length > 0}}" class="record-mini-block">
+            <text class="record-mini-title">医生建议</text>
+            <text wx:for="{{item.doctorAdvice}}" wx:key="index" class="record-mini-line">{{item}}</text>
+          </view>
+
+          <view class="record-history-button" bindtap="viewVisitDetail" data-id="{{item.id}}">
+            查看本次详情
+            <text class="record-detail-arrow">›</text>
+          </view>
+        </view>
+      </view>
+
+      <view id="record-advice-anchor" class="record-card">
+        <text class="record-card-title">历次医生建议</text>
+        <text class="record-card-subtitle">统一汇总 doctor notes、复诊安排和待办项，避免不同页面口径不一致</text>
+
+        <view wx:if="{{overallDoctorAdvice.length === 0}}" class="record-empty-box">
+          暂无医生建议，完成一次就诊总结后会自动汇总到这里。
+        </view>
+
+        <view
+          wx:for="{{overallDoctorAdvice}}"
+          wx:key="text"
+          class="record-advice-item"
+          bindtap="viewVisitDetail"
+          data-id="{{item.visitId}}"
+        >
+          <view class="record-advice-dot"></view>
+          <view class="record-advice-main">
+            <text class="record-advice-text">{{item.text}}</text>
+            <text class="record-advice-time">{{item.created_at}}{{item.relatedOrgansText ? ' · ' : ''}}{{item.relatedOrgansText}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view id="record-history-anchor" class="record-card">
+        <view class="record-history-head">
+          <view>
+            <text class="record-card-title">历史就诊记录</text>
+            <text class="record-card-subtitle">按时间倒序展示主诉、核心问题、医生建议和记录摘录</text>
+          </view>
+          <text class="record-history-count">{{visitHistoryCards.length}} 次</text>
+        </view>
+
+        <view wx:if="{{visitHistoryCards.length === 0}}" class="record-empty-box">
+          还没有历史就诊记录，先开始一次新的就诊流程吧。
+          <view class="record-history-button" bindtap="startNewVisit">开始记录</view>
+        </view>
+
+        <view wx:for="{{visitHistoryCards}}" wx:key="id" class="record-history-item">
+          <view class="record-history-top">
+            <text class="record-history-date">{{item.created_at}}</text>
+            <text class="record-history-status">{{item.status}}</text>
+          </view>
+          <text class="record-history-title">主诉：{{item.complaint}}</text>
+          <text wx:if="{{item.duration}}" class="record-history-line">持续时间：{{item.duration}}</text>
+          <text wx:if="{{item.symptomsText}}" class="record-history-line">症状：{{item.symptomsText}}</text>
+          <text wx:if="{{item.mainIssue}}" class="record-history-line">主要问题：{{item.mainIssue}}</text>
+          <text wx:if="{{item.relatedOrgansText}}" class="record-history-line">相关器官：{{item.relatedOrgansText}}</text>
+
+          <view wx:if="{{item.doctorAdvice.length > 0}}" class="record-mini-block">
+            <text class="record-mini-title">医生建议</text>
+            <text wx:for="{{item.doctorAdvice}}" wx:key="index" class="record-mini-line">{{item}}</text>
+          </view>
+
+          <view wx:if="{{item.recordPreview.length > 0}}" class="record-mini-block">
+            <text class="record-mini-title">就诊记录摘录</text>
+            <text wx:for="{{item.recordPreview}}" wx:key="index" class="record-mini-line">{{item}}</text>
+          </view>
+
+          <view class="record-history-button" bindtap="viewVisitDetail" data-id="{{item.id}}">
+            查看本次详情
+            <text class="record-detail-arrow">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="record-tabbar">
+      <view
+        wx:for="{{recordTabs}}"
+        wx:key="key"
+        class="record-tab-item"
+        bindtap="handleRecordTab"
+        data-key="{{item.key}}"
+      >
+        <text class="record-tab-icon {{item.active ? 'active' : ''}}">{{item.icon}}</text>
+        <text class="record-tab-label {{item.active ? 'active' : ''}}">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+</view>

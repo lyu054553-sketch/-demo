@@ -1,0 +1,9 @@
+{
+  "name": "saveVisit",
+  "version": "1.0.0",
+  "description": "保存就诊记录",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

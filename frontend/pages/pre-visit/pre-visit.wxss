@@ -1,0 +1,251 @@
+.pre-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 150rpx);
+}
+
+.pre-navbar {
+  background: #FFFFFF;
+}
+
+.pre-navbar-inner {
+  display: grid;
+  grid-template-columns: 88rpx 1fr auto;
+  align-items: center;
+  padding: 0 24rpx;
+  border-bottom: 1rpx solid #EEF1F6;
+}
+
+.pre-nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  color: #111827;
+}
+
+.pre-nav-title {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #111827;
+}
+
+.pre-progress-panel {
+  background: #FFFFFF;
+  padding: 18rpx 24rpx 24rpx;
+}
+
+.pre-progress-track {
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: #E8EEF8;
+  overflow: hidden;
+}
+
+.pre-progress-fill {
+  width: 25%;
+  height: 100%;
+  border-radius: 999rpx;
+  background: #2563EB;
+}
+
+.pre-progress-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.pre-progress-step {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #2563EB;
+}
+
+.pre-progress-title {
+  font-size: 24rpx;
+  color: #8A93A4;
+}
+
+.pre-content {
+  padding: 24rpx;
+}
+
+.pre-card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 24rpx;
+  box-shadow: 0 14rpx 32rpx rgba(15, 23, 42, 0.06);
+}
+
+.pre-card + .pre-card,
+.pre-tip-bar {
+  margin-top: 24rpx;
+}
+
+.pre-card-head {
+  display: flex;
+  align-items: flex-start;
+}
+
+.pre-card-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 18rpx;
+  background: #EEF4FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.pre-card-copy {
+  margin-left: 16rpx;
+}
+
+.pre-card-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.pre-card-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8A93A4;
+}
+
+.pre-field {
+  margin-top: 28rpx;
+}
+
+.pre-field-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #111827;
+}
+
+.pre-required {
+  color: #F04444;
+}
+
+.pre-textarea-wrap {
+  position: relative;
+  margin-top: 16rpx;
+}
+
+.pre-textarea {
+  width: 100%;
+  min-height: 220rpx;
+  box-sizing: border-box;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  border: 2rpx solid #E5E7EB;
+  background: #FFFFFF;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #111827;
+}
+
+.pre-textarea.has-error {
+  border-color: #F04444;
+}
+
+.pre-count {
+  position: absolute;
+  right: 24rpx;
+  bottom: 18rpx;
+  font-size: 22rpx;
+  color: #A1A9B8;
+}
+
+.pre-divider {
+  height: 1rpx;
+  margin: 24rpx 0;
+  background: #EEF1F6;
+}
+
+.pre-input-wrap {
+  position: relative;
+  margin-top: 16rpx;
+}
+
+.pre-input {
+  width: 100%;
+  height: 92rpx;
+  box-sizing: border-box;
+  border-radius: 20rpx;
+  border: 2rpx solid #E5E7EB;
+  background: #FFFFFF;
+  padding: 0 76rpx 0 24rpx;
+  font-size: 26rpx;
+  color: #111827;
+}
+
+.pre-input-icon {
+  position: absolute;
+  right: 24rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28rpx;
+}
+
+.pre-count.inline {
+  position: absolute;
+  bottom: 50%;
+  transform: translateY(50%);
+}
+
+.pre-error {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #F04444;
+}
+
+.pre-tip-bar {
+  border-radius: 18rpx;
+  background: #EEF3FF;
+  color: #6E7B91;
+  font-size: 24rpx;
+  line-height: 1.6;
+  padding: 18rpx 24rpx;
+}
+
+.pre-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18rpx 24rpx calc(env(safe-area-inset-bottom) + 18rpx);
+  background: #FFFFFF;
+  box-shadow: 0 -8rpx 24rpx rgba(15, 23, 42, 0.04);
+}
+
+.pre-submit-button {
+  height: 108rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #2B6EF3 0%, #2563EB 100%);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14rpx 28rpx rgba(37, 99, 235, 0.24);
+}
+
+.pre-submit-button.is-disabled {
+  opacity: 0.68;
+}
+
+/* pre-visit.wxss */
+.container {
+  padding: 32rpx 24rpx 48rpx;
+}

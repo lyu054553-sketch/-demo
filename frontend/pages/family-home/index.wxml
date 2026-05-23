@@ -1,0 +1,155 @@
+<view class="family-page">
+  <view class="family-navbar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="family-navbar-inner" style="height: {{navHeight}}px;">
+      <view class="family-nav-back" bindtap="goBack">‹</view>
+      <text class="family-nav-title">家庭</text>
+      <view class="family-nav-space" style="width: {{capsuleWidth}}px;"></view>
+    </view>
+  </view>
+
+  <view class="family-content">
+    <view class="family-hero-card">
+      <view class="family-hero-copy">
+        <text class="family-hero-title">让家人看见近况，也把温暖送回来</text>
+        <text class="family-hero-desc">有选择地共享健康状态，在身体不适时收到一句鼓励和一个拥抱。</text>
+      </view>
+      <view class="family-stat-row">
+        <view class="family-stat-pill">家人 {{familyMembers.length}} 位</view>
+        <view class="family-stat-pill warm">未读温暖 {{unreadWarmCount}}</view>
+        <view class="family-stat-pill {{familySettings.enabled ? 'is-open' : 'is-close'}}">
+          {{familySettings.enabled ? '共享已开启' : '共享已关闭'}}
+        </view>
+      </view>
+    </view>
+
+    <view class="family-card">
+      <view class="family-card-head">
+        <view>
+          <text class="family-card-title">家庭共享</text>
+          <text class="family-card-subtitle">关闭后将立即停止向所有家人同步你的健康动态</text>
+        </view>
+        <switch color="#FF8B7B" checked="{{familySettings.enabled}}" bindchange="toggleFamilySharing"></switch>
+      </view>
+
+      <view wx:if="{{latestUpdate}}" class="family-status-box">
+        <text class="family-status-title">{{latestUpdate.title}}</text>
+        <text class="family-status-desc">{{latestUpdate.summary}}</text>
+        <text wx:if="{{latestUpdate.detail}}" class="family-status-meta">{{latestUpdate.detail}}</text>
+        <text class="family-status-time">{{latestUpdate.displayTime}} · 已向 {{latestUpdate.recipient_count}} 位家人同步</text>
+      </view>
+      <view wx:else class="family-empty-box">还没有家庭动态，下一次记录不适或完成就诊后会自动同步到这里。</view>
+    </view>
+
+    <view class="family-card">
+      <view class="family-card-head">
+        <view>
+          <text class="family-card-title">家庭成员</text>
+          <text class="family-card-subtitle">点击成员可调整权限或移除</text>
+        </view>
+        <view class="family-card-action" bindtap="openAddModal">+ 添加家人</view>
+      </view>
+
+      <view class="family-member-grid">
+        <view
+          wx:for="{{familyMembers}}"
+          wx:key="member_id"
+          class="family-member-card"
+          bindtap="openMemberModal"
+          data-id="{{item.member_id}}"
+        >
+          <view class="family-member-avatar">{{item.avatarText}}</view>
+          <text class="family-member-name">{{item.member_name}}</text>
+          <text class="family-member-relation">{{item.relation}}</text>
+          <text class="family-member-permission">{{item.permissionLabel}}</text>
+        </view>
+
+        <view class="family-member-card add" bindtap="openAddModal">
+          <view class="family-member-add-icon">+</view>
+          <text class="family-member-name">添加家人</text>
+          <text class="family-member-relation">设置关系和权限</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="family-card">
+      <view class="family-card-head">
+        <view>
+          <text class="family-card-title">收到的温暖</text>
+          <text class="family-card-subtitle">最近来自家人的鼓励和拥抱</text>
+        </view>
+        <view class="family-card-action" bindtap="goToFeed">查看全部</view>
+      </view>
+
+      <view wx:if="{{warmPreview.length === 0}}" class="family-empty-box">还没有温暖消息，邀请一位家人后就可以开始互动了。</view>
+      <view wx:for="{{warmPreview}}" wx:key="_id" class="family-warm-item">
+        <view class="family-warm-main">
+          <text class="family-warm-name">{{item.relation}} · {{item.from_member_name}}</text>
+          <text class="family-warm-content">{{item.type === 'hug' ? '[拥抱] 家人给你一个拥抱 ❤️' : item.content}}</text>
+        </view>
+        <text class="family-warm-time">{{item.displayTime}}</text>
+      </view>
+    </view>
+
+    <view class="family-bottom-cta" bindtap="goToFeed">进入家庭动态</view>
+  </view>
+
+  <view wx:if="{{showAddModal}}" class="family-modal-mask" bindtap="closeAddModal">
+    <view class="family-modal-card" catchtap="noop">
+      <text class="family-modal-title">添加家人</text>
+
+      <view class="family-field">
+        <text class="family-field-label">家人姓名</text>
+        <input class="family-input" value="{{addName}}" placeholder="例如：爸爸" bindinput="onAddNameInput" />
+      </view>
+
+      <view class="family-field">
+        <text class="family-field-label">关系</text>
+        <view class="family-chip-row">
+          <view
+            wx:for="{{relationOptions}}"
+            wx:key="*this"
+            class="family-chip {{addRelation === item ? 'active' : ''}}"
+            bindtap="pickAddRelation"
+            data-value="{{item}}"
+          >
+            {{item}}
+          </view>
+        </view>
+      </view>
+
+      <view class="family-field">
+        <text class="family-field-label">初始共享权限</text>
+        <view wx:for="{{permissionOptions}}" wx:key="value" class="family-option" bindtap="pickAddPermission" data-value="{{item.value}}">
+          <view class="family-radio {{addPermission === item.value ? 'active' : ''}}"></view>
+          <text class="family-option-text">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="family-modal-actions">
+        <view class="family-modal-btn secondary" bindtap="closeAddModal">取消</view>
+        <view class="family-modal-btn primary" bindtap="submitAddMember">确认添加</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showMemberModal}}" class="family-modal-mask" bindtap="closeMemberModal">
+    <view class="family-modal-card" catchtap="noop">
+      <text class="family-modal-title">{{editingMemberName}}</text>
+
+      <view class="family-field">
+        <text class="family-field-label">共享权限</text>
+        <view wx:for="{{permissionOptions}}" wx:key="value" class="family-option" bindtap="pickEditingPermission" data-value="{{item.value}}">
+          <view class="family-radio {{editingPermission === item.value ? 'active' : ''}}"></view>
+          <text class="family-option-text">{{item.label}}</text>
+        </view>
+      </view>
+
+      <view class="family-remove-line" bindtap="removeMember">移除家人</view>
+
+      <view class="family-modal-actions">
+        <view class="family-modal-btn secondary" bindtap="closeMemberModal">取消</view>
+        <view class="family-modal-btn primary" bindtap="saveMemberPermission">保存设置</view>
+      </view>
+    </view>
+  </view>
+</view>

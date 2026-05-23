@@ -1,0 +1,187 @@
+<block wx:if="{{renderNewUi}}">
+  <view class="pre-page">
+    <view class="pre-navbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="pre-navbar-inner" style="height: {{navHeight}}px;">
+        <view class="pre-nav-back" bindtap="goBack">‹</view>
+        <text class="pre-nav-title">安心陪诊</text>
+        <view class="pre-nav-space" style="width: {{capsuleWidth}}px;"></view>
+      </view>
+    </view>
+
+    <view class="pre-progress-panel">
+      <view class="pre-progress-track">
+        <view class="pre-progress-fill"></view>
+      </view>
+      <view class="pre-progress-text">
+        <text class="pre-progress-step">步骤 1 / 4</text>
+        <text class="pre-progress-title">就诊前准备</text>
+      </view>
+    </view>
+
+    <view class="pre-content">
+      <view class="pre-card">
+        <view class="pre-card-head">
+          <view class="pre-card-icon">📋</view>
+          <view class="pre-card-copy">
+            <text class="pre-card-title">基本信息</text>
+            <text class="pre-card-subtitle">请填写本次就诊的基本情况</text>
+          </view>
+        </view>
+
+        <view class="pre-field">
+          <text class="pre-field-label">主诉 <text class="pre-required">*</text></text>
+          <view class="pre-textarea-wrap">
+            <textarea
+              class="pre-textarea {{chief_complaint_error ? 'has-error' : ''}}"
+              value="{{chief_complaint}}"
+              maxlength="200"
+              placeholder="例如：咳嗽、发热、头痛等主要不适症状"
+              placeholder-style="color: #A1A9B8;"
+              bindinput="onChiefComplaintInput"
+            ></textarea>
+            <text class="pre-count">{{chief_complaint.length}}/200</text>
+          </view>
+          <text wx:if="{{chief_complaint_error}}" class="pre-error">{{chief_complaint_error}}</text>
+        </view>
+
+        <view class="pre-divider"></view>
+
+        <view class="pre-field">
+          <text class="pre-field-label">症状持续时间</text>
+          <view class="pre-input-wrap">
+            <input
+              class="pre-input"
+              value="{{duration}}"
+              maxlength="20"
+              placeholder="如：3天、1周、2个月等"
+              placeholder-style="color: #A1A9B8;"
+              bindinput="onDurationInput"
+            />
+            <text class="pre-input-icon">📅</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="pre-card">
+        <view class="pre-card-head">
+          <view class="pre-card-icon blue">💊</view>
+          <view class="pre-card-copy">
+            <text class="pre-card-title">病情与用药</text>
+            <text class="pre-card-subtitle">多个项目请用逗号分隔</text>
+          </view>
+        </view>
+
+        <view class="pre-field">
+          <text class="pre-field-label">现有症状</text>
+          <view class="pre-textarea-wrap">
+            <textarea
+              class="pre-textarea"
+              value="{{symptoms}}"
+              maxlength="200"
+              placeholder="如：头痛、咳嗽、发热、乏力"
+              placeholder-style="color: #A1A9B8;"
+              bindinput="onSymptomsInput"
+            ></textarea>
+            <text class="pre-count">{{symptoms.length}}/200</text>
+          </view>
+        </view>
+
+        <view class="pre-divider"></view>
+
+        <view class="pre-field">
+          <text class="pre-field-label">正在使用的药物</text>
+          <view class="pre-input-wrap">
+            <input
+              class="pre-input"
+              value="{{medications}}"
+              maxlength="200"
+              placeholder="如：布洛芬、感冒灵颗粒等"
+              placeholder-style="color: #A1A9B8;"
+              bindinput="onMedicationsInput"
+            />
+            <text class="pre-count inline">{{medications.length}}/200</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="pre-tip-bar">提示：请如实填写，有助于医生更准确地判断病情。</view>
+    </view>
+
+    <view class="pre-bottom-bar">
+      <view class="pre-submit-button {{isSubmitting ? 'is-disabled' : ''}}" bindtap="submitPreVisit">
+        下一步
+      </view>
+    </view>
+  </view>
+</block>
+<block wx:else>
+<view class="container">
+  <!-- Progress Bar -->
+  <view class="progress-container">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: 25%"></view>
+    </view>
+    <view class="progress-text">
+      <text>步骤 1 / 4</text>
+      <text>就诊前准备</text>
+    </view>
+  </view>
+
+  <!-- Form Section: Basic Info -->
+  <view class="card">
+    <text class="section-subtitle">📋 基本信息</text>
+    <text class="caption text-secondary" style="display: block; margin-bottom: 24rpx;">请填写本次就诊的基本情况</text>
+    
+    <view class="form-group">
+      <text class="form-label">主诉 <text class="required">*</text></text>
+      <textarea class="textarea {{chief_complaint_error ? 'input-error' : ''}}" placeholder="例如：头痛3天，伴有恶心" bindinput="onChiefComplaintInput" maxlength="200"></textarea>
+      <text class="form-hint">请简要描述您最主要的不适症状</text>
+      <text wx:if="{{chief_complaint_error}}" class="field-error">{{chief_complaint_error}}</text>
+    </view>
+    
+    <view class="form-group">
+      <text class="form-label">持续时间</text>
+      <textarea class="textarea" placeholder="例如：3天" bindinput="onDurationInput" maxlength="50"></textarea>
+      <text class="form-hint">请描述症状持续的时间</text>
+    </view>
+  </view>
+
+  <!-- Form Section: Symptoms & History -->
+  <view class="card">
+    <text class="section-subtitle">💊 病情与用药</text>
+    <text class="caption text-secondary" style="display: block; margin-bottom: 24rpx;">多个项目请用逗号分隔</text>
+    
+    <view class="form-group">
+      <text class="form-label">症状</text>
+      <textarea class="textarea" placeholder="头痛, 咳嗽, 发热" bindinput="onSymptomsInput" maxlength="200"></textarea>
+      <text class="form-hint">请列出所有症状</text>
+    </view>
+    
+    <view class="form-group">
+      <text class="form-label">既往病史</text>
+      <textarea class="textarea" placeholder="高血压, 糖尿病" bindinput="onMedicalHistoryInput" maxlength="200"></textarea>
+    </view>
+    
+    <view class="form-group">
+      <text class="form-label">当前用药</text>
+      <textarea class="textarea" placeholder="阿司匹林, 降压药" bindinput="onMedicationsInput" maxlength="200"></textarea>
+    </view>
+  </view>
+
+  <!-- Form Section: Questions -->
+  <view class="card">
+    <text class="section-subtitle">❓ 问题清单</text>
+    <text class="caption text-secondary" style="display: block; margin-bottom: 24rpx;">写下想咨询医生的问题</text>
+    
+    <view class="form-group">
+      <textarea class="textarea" placeholder="每行一个问题&#10;例如：&#10;这个症状需要进一步检查吗？&#10;平时需要注意什么？" bindinput="onQuestionsInput" maxlength="500"></textarea>
+    </view>
+  </view>
+
+  <!-- Action Buttons -->
+  <view class="btn btn-primary btn-large btn-block {{isSubmitting ? 'btn-loading btn-disabled' : ''}}" bindtap="submitPreVisit">
+    <text wx:if="{{isSubmitting}}" class="spinner"></text>
+    <text>下一步：问诊话术</text>
+  </view>
+</view>
+</block>

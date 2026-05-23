@@ -1,0 +1,122 @@
+<view class="feed-page">
+  <view class="feed-navbar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="feed-navbar-inner" style="height: {{navHeight}}px;">
+      <view class="feed-nav-back" bindtap="goBack">‹</view>
+      <text class="feed-nav-title">家庭动态</text>
+      <view class="feed-nav-space" style="width: {{capsuleWidth}}px;"></view>
+    </view>
+  </view>
+
+  <view class="feed-content">
+    <view class="feed-hero-card">
+      <text class="feed-hero-title">家里人正在陪着你</text>
+      <text class="feed-hero-desc">看到不适动态后，家人可以立刻送来一句鼓励，或者给你一个抱抱。</text>
+      <view class="feed-hero-pills">
+        <view class="feed-hero-pill">家庭成员 {{familyMembers.length}}</view>
+        <view class="feed-hero-pill warm">未读消息 {{unreadWarmCount}}</view>
+      </view>
+    </view>
+
+    <view class="feed-card">
+      <view class="feed-card-head">
+        <view>
+          <text class="feed-card-title">最近共享状态</text>
+          <text class="feed-card-subtitle">记录不适和完成就诊后会自动同步到这里</text>
+        </view>
+      </view>
+
+      <view wx:if="{{updates.length === 0}}" class="feed-empty-box">还没有共享动态，先去记录一次就诊或不适症状吧。</view>
+
+      <view wx:for="{{updates}}" wx:key="_id" class="feed-update-item">
+        <view class="feed-update-main">
+          <view class="feed-update-top">
+            <text class="feed-update-title">{{item.title}}</text>
+            <text class="feed-update-time">{{item.displayTime}}</text>
+          </view>
+          <text class="feed-update-summary">{{item.summary}}</text>
+          <text wx:if="{{item.detail}}" class="feed-update-detail">{{item.detail}}</text>
+          <view class="feed-update-tags">
+            <text class="feed-update-tag">{{item.status === 'visit_completed' ? '已完成就诊' : '不适提醒'}}</text>
+            <text class="feed-update-tag soft">已共享给 {{item.recipient_count}} 位家人</text>
+          </view>
+        </view>
+
+        <view class="feed-update-actions">
+          <view class="feed-action-btn warm" bindtap="quickHug" data-id="{{item._id}}">🤗 拥抱</view>
+          <view class="feed-action-btn" bindtap="openComposer" data-id="{{item._id}}">💌 送温暖</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="feed-card">
+      <view class="feed-card-head">
+        <view>
+          <text class="feed-card-title">温暖消息</text>
+          <text class="feed-card-subtitle">家人送来的鼓励会在这里收好</text>
+        </view>
+        <view class="feed-card-action" bindtap="markAllRead">全部已读</view>
+      </view>
+
+      <view wx:if="{{warmMessages.length === 0}}" class="feed-empty-box">还没有温暖消息，点击上方“拥抱”或“送温暖”试试。</view>
+
+      <view
+        wx:for="{{warmMessages}}"
+        wx:key="_id"
+        class="feed-message-item {{item.type === 'hug' ? 'hug' : ''}} {{!item.is_read ? 'unread' : ''}}"
+      >
+        <view class="feed-message-badge">{{item.type === 'hug' ? '🤗' : '💖'}}</view>
+        <view class="feed-message-main">
+          <view class="feed-message-top">
+            <text class="feed-message-name">{{item.relation}} · {{item.from_member_name}}</text>
+            <text class="feed-message-time">{{item.displayTime}}</text>
+          </view>
+          <text class="feed-message-content">{{item.content}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showComposer}}" class="feed-modal-mask" bindtap="closeComposer">
+    <view class="feed-modal-card" catchtap="noop">
+      <text class="feed-modal-title">送温暖</text>
+      <text class="feed-modal-subtitle">{{selectedUpdateTitle || '给 Ta 一句鼓励吧'}}</text>
+
+      <view class="feed-picker" bindtap="chooseComposerMember">
+        <text class="feed-picker-label">发送人</text>
+        <text class="feed-picker-value">{{composerMemberName || '选择家人'}} ></text>
+      </view>
+
+      <textarea
+        class="feed-textarea"
+        value="{{composerText}}"
+        maxlength="100"
+        placeholder="输入想对 Ta 说的话..."
+        bindinput="onComposerInput"
+      ></textarea>
+
+      <view class="feed-phrase-row">
+        <view
+          wx:for="{{quickPhrases}}"
+          wx:key="*this"
+          class="feed-phrase-chip"
+          bindtap="useQuickPhrase"
+          data-value="{{item}}"
+        >
+          {{item}}
+        </view>
+      </view>
+
+      <view class="feed-modal-actions">
+        <view class="feed-modal-btn soft" bindtap="quickHug">🤗 拥抱</view>
+        <view class="feed-modal-btn primary" bindtap="sendTextMessage">发送</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showHugBurst}}" class="feed-hug-burst">
+    <text class="feed-hug-heart heart-a">💖</text>
+    <text class="feed-hug-heart heart-b">💗</text>
+    <text class="feed-hug-heart heart-c">❤️</text>
+    <text class="feed-hug-text">家人给你一个拥抱</text>
+  </view>
+</view>

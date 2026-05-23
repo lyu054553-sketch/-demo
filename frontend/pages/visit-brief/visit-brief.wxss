@@ -1,0 +1,218 @@
+.brief-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 156rpx);
+}
+
+.brief-navbar {
+  background: #FFFFFF;
+}
+
+.brief-navbar-inner {
+  display: grid;
+  grid-template-columns: 88rpx 1fr auto;
+  align-items: center;
+  padding: 0 24rpx;
+  border-bottom: 1rpx solid #EEF1F6;
+}
+
+.brief-nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  color: #111827;
+}
+
+.brief-nav-title {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #111827;
+}
+
+.brief-progress-panel {
+  background: #FFFFFF;
+  padding: 18rpx 24rpx 24rpx;
+}
+
+.brief-progress-track {
+  height: 8rpx;
+  border-radius: 999rpx;
+  background: #E8EEF8;
+  overflow: hidden;
+}
+
+.brief-progress-fill {
+  width: 50%;
+  height: 100%;
+  border-radius: 999rpx;
+  background: #2563EB;
+}
+
+.brief-progress-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.brief-progress-step {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #2563EB;
+}
+
+.brief-progress-title {
+  font-size: 24rpx;
+  color: #8A93A4;
+}
+
+.brief-content {
+  padding: 24rpx;
+}
+
+.brief-card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 24rpx;
+  box-shadow: 0 14rpx 32rpx rgba(15, 23, 42, 0.06);
+}
+
+.brief-card + .brief-card,
+.brief-tip {
+  margin-top: 24rpx;
+}
+
+.brief-card.hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+}
+
+.brief-card-head {
+  display: flex;
+  align-items: flex-start;
+}
+
+.brief-card-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 18rpx;
+  background: #EEF4FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+}
+
+.brief-card-copy {
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.brief-card-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.brief-card-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #8A93A4;
+}
+
+.brief-script-box {
+  margin-top: 24rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #F3F7FF;
+  border: 2rpx solid #DCE8FF;
+}
+
+.brief-script-text {
+  font-size: 30rpx;
+  line-height: 1.85;
+  color: #1F2937;
+}
+
+.brief-copy-button {
+  margin-top: 20rpx;
+  height: 88rpx;
+  border-radius: 20rpx;
+  background: #EAF1FF;
+  color: #2563EB;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brief-section-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.brief-section-text {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: #4B5565;
+}
+
+.brief-tip {
+  border-radius: 18rpx;
+  background: #EEF3FF;
+  color: #6E7B91;
+  font-size: 24rpx;
+  line-height: 1.7;
+  padding: 18rpx 24rpx;
+}
+
+.brief-bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18rpx 24rpx calc(env(safe-area-inset-bottom) + 18rpx);
+  background: #FFFFFF;
+  box-shadow: 0 -8rpx 24rpx rgba(15, 23, 42, 0.04);
+}
+
+.brief-bottom-buttons {
+  display: flex;
+  gap: 18rpx;
+}
+
+.brief-bottom-button {
+  height: 108rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.brief-bottom-button.secondary {
+  flex: 1;
+  background: #FFFFFF;
+  color: #2563EB;
+  border: 2rpx solid rgba(77, 129, 248, 0.5);
+}
+
+.brief-bottom-button.primary {
+  flex: 1.55;
+  background: linear-gradient(135deg, #2B6EF3 0%, #2563EB 100%);
+  color: #FFFFFF;
+  box-shadow: 0 14rpx 28rpx rgba(37, 99, 235, 0.24);
+}

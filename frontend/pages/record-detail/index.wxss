@@ -1,0 +1,263 @@
+.detail-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 40rpx);
+}
+
+.detail-navbar {
+  background: #FFFFFF;
+}
+
+.detail-navbar-inner {
+  display: grid;
+  grid-template-columns: 88rpx 1fr auto;
+  align-items: center;
+  padding: 0 24rpx;
+  border-bottom: 1rpx solid #EEF1F6;
+}
+
+.detail-nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  color: #111827;
+}
+
+.detail-nav-title {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #111827;
+}
+
+.detail-content {
+  padding: 24rpx;
+}
+
+.detail-patient-bar {
+  font-size: 24rpx;
+  color: #8A93A4;
+}
+
+.detail-card,
+.detail-loading-card {
+  margin-top: 24rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 24rpx;
+  box-shadow: 0 14rpx 32rpx rgba(15, 23, 42, 0.06);
+}
+
+.detail-card.hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FBFF 100%);
+}
+
+.detail-loading-text {
+  font-size: 28rpx;
+  color: #4B5565;
+}
+
+.detail-organ-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.detail-organ-main {
+  display: flex;
+  align-items: center;
+}
+
+.detail-organ-icon-wrap {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 36rpx;
+  background: #2A6EF2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14rpx 26rpx rgba(37, 99, 235, 0.18);
+}
+
+.detail-organ-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.detail-organ-copy {
+  margin-left: 16rpx;
+}
+
+.detail-card-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.detail-card-subtitle {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #8A93A4;
+}
+
+.detail-badge,
+.detail-history-status {
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: #EEF4FF;
+  color: #2563EB;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.detail-section-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.detail-empty-box {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border-radius: 20rpx;
+  background: #F8FAFD;
+  color: #98A2B3;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.detail-advice-item,
+.detail-timeline-item {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 20rpx;
+}
+
+.detail-advice-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: #2563EB;
+  margin-top: 16rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.detail-advice-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.detail-advice-text,
+.detail-timeline-text {
+  display: block;
+  font-size: 27rpx;
+  line-height: 1.8;
+  color: #1F2937;
+}
+
+.detail-advice-time {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8A93A4;
+}
+
+.detail-history-item {
+  margin-top: 22rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #F8FAFD;
+}
+
+.detail-history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.detail-history-date {
+  font-size: 22rpx;
+  color: #8A93A4;
+}
+
+.detail-history-title {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #111827;
+}
+
+.detail-history-line {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  line-height: 1.8;
+  color: #4B5565;
+}
+
+.detail-mini-block {
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+}
+
+.detail-mini-title {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.detail-mini-line {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #4B5565;
+}
+
+.detail-button {
+  margin-top: 18rpx;
+  height: 78rpx;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+  color: #2563EB;
+  font-size: 25rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-button-arrow {
+  margin-left: 10rpx;
+  font-size: 34rpx;
+}
+
+.detail-organ-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.detail-organ-chip {
+  padding: 16rpx 24rpx;
+  border-radius: 999rpx;
+  background: #EEF4FF;
+  color: #2563EB;
+  font-size: 24rpx;
+  font-weight: 600;
+}

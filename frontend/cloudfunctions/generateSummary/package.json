@@ -1,0 +1,9 @@
+{
+  "name": "generateSummary",
+  "version": "1.0.0",
+  "description": "生成就诊摘要",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

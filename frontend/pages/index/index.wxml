@@ -1,0 +1,231 @@
+<block wx:if="{{renderNewUi}}">
+  <view class="home-page">
+    <view class="home-hero-shell">
+      <view class="home-hero-card" style="padding-top: {{statusBarHeight + 28}}px;">
+        <view class="home-hero-glow left"></view>
+        <view class="home-hero-glow right"></view>
+        <view class="home-hero-wave main"></view>
+        <view class="home-hero-wave soft"></view>
+
+        <view class="home-hero-copy" style="padding-right: {{capsuleWidth + 40}}px;">
+          <text class="home-hero-title">安心陪诊</text>
+          <text class="home-hero-subtitle">让看病更轻松，沟通更高效</text>
+        </view>
+
+        <view class="home-hero-visual">
+          <text class="home-hero-shield">🛡️</text>
+          <view class="home-hero-heart">
+            <text>💗</text>
+          </view>
+        </view>
+
+        <view class="home-hero-action-card">
+          <view class="home-action-button primary" bindtap="navigateToPreVisit">
+            <view class="home-action-icon primary">
+              <text>＋</text>
+            </view>
+            <text class="home-action-text light">开始新就诊记录</text>
+          </view>
+          <view class="home-action-button secondary" bindtap="goToRecords">
+            <view class="home-action-icon secondary">
+              <text>▣</text>
+            </view>
+            <text class="home-action-text">查看健康档案</text>
+          </view>
+          <view wx:if="{{hasDraft}}" class="home-action-link" bindtap="continueVisit">继续上次就诊 ></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="home-card">
+      <text class="home-section-title">快捷功能</text>
+      <view class="home-quick-grid">
+        <view
+          wx:for="{{quickActions}}"
+          wx:key="key"
+          class="home-quick-item"
+          bindtap="handleQuickAction"
+          data-key="{{item.key}}"
+        >
+          <view class="home-quick-icon {{item.className}}">
+            <text class="home-quick-icon-text">{{item.icon}}</text>
+          </view>
+          <text class="home-quick-label">{{item.label}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="home-card">
+      <view class="home-title-row">
+        <text class="home-section-title">最近就诊</text>
+        <text class="home-link-text" bindtap="goToRecords">查看全部 ></text>
+      </view>
+      <text class="home-section-caption">当前查看：{{activePatientName}}</text>
+      <view class="home-recent-panel" bindtap="goToRecords">
+        <view class="home-recent-main">
+          <view class="home-recent-meta">
+            <text class="home-recent-date">{{recentVisitCard.date}}</text>
+            <text class="home-recent-status">{{recentVisitCard.status}}</text>
+          </view>
+          <text class="home-recent-complaint">主诉: {{recentVisitCard.complaint}}</text>
+          <text class="home-recent-hospital">就诊医院 {{recentVisitCard.hospital}}</text>
+        </view>
+        <text class="home-recent-arrow">›</text>
+      </view>
+    </view>
+
+    <view class="home-card">
+      <view class="home-title-row">
+        <text class="home-section-title">后续待办</text>
+        <text class="home-todo-date">{{dailyTodoDate}}</text>
+      </view>
+      <view class="home-todo-list">
+        <view
+          wx:for="{{dailyTodos}}"
+          wx:key="id"
+          class="home-todo-item"
+          bindtap="toggleDailyTodo"
+          data-index="{{index}}"
+        >
+          <view class="home-todo-check {{item.done ? 'done' : ''}}">
+            <text>{{item.done ? '✓' : ''}}</text>
+          </view>
+          <text class="home-todo-text {{item.done ? 'done' : ''}}">{{item.text}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="home-card home-flow-card">
+      <text class="home-section-title">使用流程</text>
+      <text class="home-section-desc">了解如何轻松完成一次陪诊</text>
+      <view class="home-flow-row">
+        <block wx:for="{{flowSteps}}" wx:key="title">
+          <view class="home-flow-item">
+            <view class="home-flow-icon">
+              <text>{{item.icon}}</text>
+            </view>
+            <text class="home-flow-title">{{item.title}}</text>
+            <text class="home-flow-desc">{{item.subtitle}}</text>
+          </view>
+          <text wx:if="{{index !== flowSteps.length - 1}}" class="home-flow-arrow">→</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="home-tabbar">
+      <view
+        wx:for="{{homeTabs}}"
+        wx:key="key"
+        class="home-tab-item"
+        bindtap="handleHomeTab"
+        data-key="{{item.key}}"
+      >
+        <text class="home-tab-icon {{item.active ? 'active' : ''}}">{{item.icon}}</text>
+        <text class="home-tab-label {{item.active ? 'active' : ''}}">{{item.label}}</text>
+      </view>
+      <view class="home-indicator"></view>
+    </view>
+  </view>
+</block>
+<block wx:else>
+<view class="container">
+  <!-- Hero Card -->
+  <view class="hero-card">
+    <view class="hero-content">
+      <text class="hero-title">安心陪诊</text>
+      <text class="hero-desc">
+        在就诊前、中、后持续记录关键信息，帮助你更清晰地与医生沟通。
+      </text>
+      <view class="hero-actions">
+        <view class="btn-hero btn-hero-white" bindtap="navigateToPreVisit">
+          <text class="btn-hero-icon">📝</text>
+          <text class="btn-hero-text">开始新就诊记录</text>
+        </view>
+        <view class="btn-hero btn-hero-outline" bindtap="goToRecords">
+          <text class="btn-hero-icon">📋</text>
+          <text class="btn-hero-text">查看健康档案</text>
+        </view>
+        <view wx:if="{{hasDraft}}" class="btn-hero btn-hero-ghost" bindtap="continueVisit">
+          <text class="btn-hero-icon">⏩</text>
+          <text class="btn-hero-text">继续上次就诊</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Quick Actions -->
+  <view class="card">
+    <text class="section-subtitle">快捷功能</text>
+    <view class="quick-actions">
+      <view class="action-item" bindtap="navigateToPreVisit">
+        <view class="action-icon action-icon-blue">
+          <text class="action-emoji">📋</text>
+        </view>
+        <text class="action-label">就诊前</text>
+      </view>
+      <view class="action-item" bindtap="navigateToInVisit">
+        <view class="action-icon action-icon-purple">
+          <text class="action-emoji">🎙️</text>
+        </view>
+        <text class="action-label">就诊中</text>
+      </view>
+      <view class="action-item" bindtap="navigateToPostVisit">
+        <view class="action-icon action-icon-green">
+          <text class="action-emoji">✨</text>
+        </view>
+        <text class="action-label">就诊后</text>
+      </view>
+      <view class="action-item" bindtap="goToRecords">
+        <view class="action-icon action-icon-amber">
+          <text class="action-emoji">📁</text>
+        </view>
+        <text class="action-label">档案</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Recent Visit -->
+  <view wx:if="{{latestVisit}}" class="card">
+    <view class="card-header">
+      <text class="section-subtitle">最近就诊</text>
+      <text class="link-text" bindtap="goToRecords">查看全部 ></text>
+    </view>
+    <view class="list-row">
+      <text class="row-label">日期</text>
+      <text class="row-value">{{latestVisit.created_at}}</text>
+    </view>
+    <view class="list-row">
+      <text class="row-label">主诉</text>
+      <text class="row-value">{{latestVisit.pre_visit.chief_complaint}}</text>
+    </view>
+  </view>
+
+  <!-- How It Works -->
+  <view class="card">
+    <text class="section-subtitle">使用流程</text>
+    <view class="steps-list">
+      <view class="step-item">
+        <view class="step-number step-number-blue">1</view>
+        <view class="step-content">
+          <text class="step-title">就诊前准备</text>
+          <text class="step-desc">记录主诉、症状、病史和问题清单</text>
+        </view>
+      </view>
+      <view class="step-item">
+        <view class="step-number step-number-purple">2</view>
+        <view class="step-content">
+          <text class="step-title">就诊中记录</text>
+          <text class="step-desc">支持文字记录和语音转写</text>
+        </view>
+      </view>
+      <view class="step-item">
+        <view class="step-number step-number-green">3</view>
+        <view class="step-content">
+          <text class="step-title">就诊后整理</text>
+          <text class="step-desc">自动生成摘要和后续待办</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+</block>

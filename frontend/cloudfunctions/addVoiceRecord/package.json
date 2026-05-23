@@ -1,0 +1,9 @@
+{
+  "name": "addVoiceRecord",
+  "version": "1.0.0",
+  "description": "保存语音记录并上传音频",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

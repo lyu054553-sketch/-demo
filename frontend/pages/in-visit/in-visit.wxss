@@ -1,0 +1,4 @@
+/* in-visit.wxss */
+.container {
+  padding: 32rpx 24rpx 48rpx;
+}

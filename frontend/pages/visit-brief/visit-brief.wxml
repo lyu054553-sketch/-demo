@@ -1,0 +1,53 @@
+<view class="brief-page">
+  <view class="brief-navbar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="brief-navbar-inner" style="height: {{navHeight}}px;">
+      <view class="brief-nav-back" bindtap="goBack">‹</view>
+      <text class="brief-nav-title">安心陪诊</text>
+      <view class="brief-nav-space" style="width: {{capsuleWidth}}px;"></view>
+    </view>
+  </view>
+
+  <view class="brief-progress-panel">
+    <view class="brief-progress-track">
+      <view class="brief-progress-fill"></view>
+    </view>
+    <view class="brief-progress-text">
+      <text class="brief-progress-step">步骤 2 / 4</text>
+      <text class="brief-progress-title">问诊话术</text>
+    </view>
+  </view>
+
+  <view class="brief-content">
+    <view class="brief-card hero">
+      <view class="brief-card-head">
+        <view class="brief-card-icon">🗣</view>
+        <view class="brief-card-copy">
+          <text class="brief-card-title">怎么跟医生高效描述症状</text>
+          <text class="brief-card-subtitle">根据刚填写的信息，自动整理成可直接复述的话术</text>
+        </view>
+      </view>
+
+      <view class="brief-script-box">
+        <text class="brief-script-text">{{scriptText}}</text>
+      </view>
+
+      <view class="brief-copy-button" bindtap="copyScript">复制话术</view>
+    </view>
+
+    <view class="brief-card" wx:for="{{summaryCards}}" wx:key="title">
+      <text class="brief-section-title">{{item.title}}</text>
+      <text class="brief-section-text">{{item.content}}</text>
+    </view>
+
+    <view class="brief-tip">
+      提示：到诊室后先说主诉和持续时间，再补充伴随症状、已用药物和最想问医生的问题，沟通会更清晰。
+    </view>
+  </view>
+
+  <view class="brief-bottom-bar">
+    <view class="brief-bottom-buttons">
+      <view class="brief-bottom-button secondary" bindtap="goBack">上一步</view>
+      <view class="brief-bottom-button primary" bindtap="nextStep">下一步：陪诊记录</view>
+    </view>
+  </view>
+</view>

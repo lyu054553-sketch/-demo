@@ -1,0 +1,1037 @@
+/* records.wxss */
+.record-page {
+  min-height: 100vh;
+  background: #F6F8FC;
+  padding-bottom: 148rpx;
+}
+
+.record-navbar {
+  background: #FFFFFF;
+}
+
+.record-navbar-inner {
+  display: grid;
+  grid-template-columns: 88rpx 1fr auto;
+  align-items: center;
+  padding: 0 24rpx;
+  border-bottom: 1rpx solid #EEF1F6;
+}
+
+.record-nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  color: #111827;
+}
+
+.record-nav-title {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #111827;
+}
+
+.record-content {
+  padding: 24rpx;
+}
+
+.record-card {
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 24rpx;
+  box-shadow: 0 14rpx 32rpx rgba(15, 23, 42, 0.06);
+}
+
+.record-card + .record-card {
+  margin-top: 24rpx;
+}
+
+.record-card-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.record-card-subtitle {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #8A93A4;
+}
+
+.record-orbit-stage {
+  position: relative;
+  height: 640rpx;
+  margin-top: 24rpx;
+  border-radius: 32rpx;
+  background: #F6FAFF;
+  overflow: hidden;
+}
+
+.record-orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 2rpx dashed rgba(37, 99, 235, 0.15);
+  transform: translate(-50%, -50%);
+}
+
+.record-orbit-ring.outer {
+  width: 520rpx;
+  height: 520rpx;
+}
+
+.record-orbit-ring.inner {
+  width: 380rpx;
+  height: 380rpx;
+  border-color: rgba(37, 99, 235, 0.08);
+}
+
+.record-human-image {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200rpx;
+  height: 380rpx;
+  transform: translate(-50%, -50%);
+  opacity: 0.22;
+}
+
+.record-orbit-node {
+  position: absolute;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 36rpx;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: all 0.2s ease;
+}
+
+.record-orbit-node.is-active {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 48rpx;
+  z-index: 4;
+}
+
+.record-orbit-inner {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.record-orbit-node.is-active .record-orbit-inner {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 36rpx;
+}
+
+.record-orbit-image {
+  width: 32rpx;
+  height: 32rpx;
+  transition: all 0.2s ease;
+}
+
+.record-orbit-node.is-active .record-orbit-image {
+  width: 44rpx;
+  height: 44rpx;
+}
+
+.record-organ-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.record-organ-info {
+  display: flex;
+  align-items: center;
+}
+
+.record-organ-icon-wrap {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  background: #2A6EF2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14rpx 26rpx rgba(37, 99, 235, 0.2);
+}
+
+.record-organ-icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.record-organ-copy {
+  margin-left: 16rpx;
+}
+
+.record-organ-name {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.record-organ-en {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  color: #8A93A4;
+}
+
+.record-status-tag {
+  padding: 10rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.record-status-tag.status-good {
+  background: #E9F8E8;
+  color: #2FA64C;
+}
+
+.record-status-tag.status-watch {
+  background: #FFF2DD;
+  color: #FF9D14;
+}
+
+.record-status-tag.status-warning {
+  background: #FDE6E6;
+  color: #E04F4F;
+}
+
+.record-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 24rpx;
+}
+
+.record-score-main {
+  flex: 1;
+}
+
+.record-score-value-line {
+  display: flex;
+  align-items: flex-end;
+}
+
+.record-score-number {
+  font-size: 76rpx;
+  line-height: 1;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.record-score-total {
+  margin-left: 8rpx;
+  padding-bottom: 8rpx;
+  font-size: 34rpx;
+  color: #6B7280;
+}
+
+.record-score-label {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #8A93A4;
+}
+
+.record-score-side {
+  width: 220rpx;
+  padding-left: 24rpx;
+  border-left: 1rpx solid #EEF1F6;
+}
+
+.record-side-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 24rpx;
+  color: #4B5565;
+}
+
+.record-side-row + .record-side-row {
+  margin-top: 18rpx;
+}
+
+.record-side-label {
+  color: #8A93A4;
+}
+
+.record-side-value {
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.record-side-value.is-positive {
+  color: #16A34A;
+}
+
+.record-side-value.is-negative {
+  color: #E04F4F;
+}
+
+.record-score-bar {
+  position: relative;
+  height: 12rpx;
+  margin-top: 28rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #F14A40 0%, #FFB11B 55%, #2DC95C 100%);
+}
+
+.record-score-pointer {
+  position: absolute;
+  top: 50%;
+  width: 4rpx;
+  height: 24rpx;
+  border-radius: 999rpx;
+  background: #111827;
+  transform: translate(-50%, -50%);
+}
+
+.record-score-pointer::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -8rpx;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: #111827;
+  transform: translateX(-50%);
+}
+
+.record-score-scale,
+.record-score-hint {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12rpx;
+}
+
+.record-score-scale {
+  font-size: 20rpx;
+  color: #7D8798;
+}
+
+.record-score-hint {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.record-score-hint .watch {
+  color: #FF9D14;
+}
+
+.record-score-hint .good {
+  color: #2FA64C;
+}
+
+.record-summary-section {
+  margin-top: 28rpx;
+}
+
+.record-summary-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.record-summary-text {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #4B5565;
+}
+
+.record-summary-meta {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  color: #8A93A4;
+}
+
+.record-detail-button {
+  margin-top: 28rpx;
+  height: 92rpx;
+  border-radius: 20rpx;
+  background: #EEF4FF;
+  color: #2563EB;
+  font-size: 28rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-detail-arrow {
+  margin-left: 10rpx;
+  font-size: 34rpx;
+}
+
+.record-empty-box {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border-radius: 22rpx;
+  background: #F8FAFD;
+  color: #98A2B3;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.record-advice-item {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 20rpx;
+}
+
+.record-advice-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 6rpx;
+  background: #2563EB;
+  margin-top: 16rpx;
+  margin-right: 16rpx;
+}
+
+.record-advice-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-advice-text {
+  display: block;
+  font-size: 28rpx;
+  line-height: 1.8;
+  color: #1F2937;
+}
+
+.record-advice-time {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8A93A4;
+}
+
+.record-history-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.record-history-count {
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: #EEF4FF;
+  color: #2563EB;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.record-history-item {
+  margin-top: 22rpx;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: #F8FAFD;
+}
+
+.record-history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.record-history-date {
+  font-size: 22rpx;
+  color: #8A93A4;
+}
+
+.record-history-status {
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: #E9F8E8;
+  color: #2FA64C;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.record-history-title {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #111827;
+}
+
+.record-history-line {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: #4B5565;
+}
+
+.record-mini-block {
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+}
+
+.record-mini-title {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.record-mini-line {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #4B5565;
+}
+
+.record-history-button {
+  margin-top: 18rpx;
+  height: 78rpx;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+  color: #2563EB;
+  font-size: 25rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFFFFF;
+  border-radius: 28rpx 28rpx 0 0;
+  padding: 18rpx 20rpx calc(env(safe-area-inset-bottom) + 18rpx);
+  box-shadow: 0 -10rpx 26rpx rgba(15, 23, 42, 0.04);
+  display: flex;
+  justify-content: space-between;
+}
+
+.record-tab-item {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.record-tab-icon {
+  font-size: 34rpx;
+  color: #9AA5B5;
+}
+
+.record-tab-label {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #9AA5B5;
+}
+
+.record-tab-icon.active,
+.record-tab-label.active {
+  color: #2563EB;
+  font-weight: 600;
+}
+
+.records-page.container {
+  padding: 0;
+  background: #F6F8FC;
+}
+
+.container {
+  padding: 32rpx 24rpx 48rpx;
+}
+
+.organ-overview-card {
+  padding-bottom: 20rpx;
+}
+
+.overview-head {
+  margin-bottom: 24rpx;
+}
+
+.title-wrap {
+  margin-bottom: 20rpx;
+}
+
+.range-switch {
+  display: flex;
+  background: var(--color-gray-100);
+  border-radius: var(--radius-md);
+  padding: 6rpx;
+}
+
+.range-item {
+  flex: 1;
+  height: 56rpx;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: var(--color-text-tertiary);
+}
+
+.range-item.is-active {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.stats-row {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.stats-item {
+  flex: 1;
+  min-height: 104rpx;
+  border-radius: var(--radius-md);
+  background: var(--color-gray-50);
+  border: 1rpx solid var(--color-gray-200);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.stats-value {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1;
+  margin-bottom: 8rpx;
+}
+
+.stats-label {
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+}
+
+.risk-legend {
+  margin-bottom: 20rpx;
+}
+
+.legend-bar {
+  height: 12rpx;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, #2563eb 0%, #f59e0b 55%, #ef4444 100%);
+}
+
+.legend-scale {
+  margin-top: 8rpx;
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+}
+
+.organ-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -12rpx;
+}
+
+.organ-item {
+  width: calc(20% - 12rpx);
+  min-height: 128rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+  border-radius: var(--radius-md);
+  border: 2rpx solid transparent;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx 8rpx;
+}
+
+.organ-item.is-active {
+  box-shadow: 0 8rpx 18rpx rgba(37, 99, 235, 0.2);
+  transform: translateY(-2rpx);
+}
+
+.organ-icon {
+  font-size: 30rpx;
+  line-height: 1;
+  margin-bottom: 8rpx;
+}
+
+.organ-name {
+  font-size: 20rpx;
+  color: #ffffff;
+  font-weight: 600;
+  margin-bottom: 4rpx;
+  line-height: 1;
+}
+
+.organ-score {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1;
+}
+
+.detail-card {
+  padding-top: 28rpx;
+}
+
+.detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+
+.detail-progress {
+  height: 12rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+  overflow: hidden;
+  margin-bottom: 14rpx;
+}
+
+.detail-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb 0%, #f59e0b 55%, #ef4444 100%);
+}
+
+.keyword-block {
+  margin-top: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.keyword-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.records-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.organ-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.range-switch {
+  display: flex;
+  background: var(--color-gray-100);
+  border-radius: var(--radius-md);
+  padding: 6rpx;
+  min-width: 280rpx;
+}
+
+.range-item {
+  flex: 1;
+  min-width: 84rpx;
+  height: 54rpx;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-tertiary);
+  font-size: 24rpx;
+}
+
+.range-item.is-active {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.organ-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.organ-model-col {
+  flex: 1 1 540rpx;
+}
+
+.organ-panel-col {
+  flex: 1 1 540rpx;
+  border: 1rpx solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  padding: 24rpx;
+  background: var(--color-gray-50);
+}
+
+.human-stage {
+  position: relative;
+  height: 980rpx;
+  border: 1rpx solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #f6fbff;
+}
+
+.human-orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 2rpx dashed rgba(37, 99, 235, 0.18);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.human-orbit-ring.outer {
+  width: 760rpx;
+  height: 760rpx;
+  animation: orbit-spin 26s linear infinite;
+}
+
+.human-orbit-ring.inner {
+  width: 640rpx;
+  height: 640rpx;
+  border-color: rgba(56, 189, 248, 0.2);
+  animation: orbit-spin-reverse 18s linear infinite;
+}
+
+.human-image {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  width: 48%;
+  max-width: 410rpx;
+  transform: translate(-50%, -50%);
+  opacity: 0.96;
+  animation: human-breathe 5.4s ease-in-out infinite;
+}
+
+.organ-node {
+  position: absolute;
+  z-index: 3;
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 50%;
+  border: 3rpx solid transparent;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.18s ease, height 0.18s ease, box-shadow 0.18s ease;
+  animation: organ-float 4.2s ease-in-out infinite;
+}
+
+.organ-node:nth-of-type(2n) {
+  animation-delay: 0.6s;
+}
+
+.organ-node:nth-of-type(3n) {
+  animation-duration: 5s;
+}
+
+.organ-node.is-active {
+  width: 78rpx;
+  height: 78rpx;
+  box-shadow: 0 10rpx 28rpx rgba(37, 99, 235, 0.3);
+  animation: organ-active 1.8s ease-in-out infinite;
+}
+
+.organ-node-image {
+  width: 38rpx;
+  height: 38rpx;
+}
+
+@keyframes human-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+}
+
+@keyframes organ-float {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-6rpx);
+  }
+}
+
+@keyframes organ-active {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes orbit-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  0% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+.detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.detail-en {
+  margin-bottom: 18rpx;
+}
+
+.risk-progress {
+  height: 12rpx;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+  overflow: hidden;
+  margin-bottom: 16rpx;
+}
+
+.risk-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb 0%, #f59e0b 55%, #ef4444 100%);
+}
+
+.override-block {
+  margin-top: 18rpx;
+  margin-bottom: 18rpx;
+  padding: 16rpx;
+  border: 1rpx solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+.override-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.override-value {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.override-actions {
+  margin-top: 8rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.override-reset-btn {
+  min-width: 140rpx;
+  height: 48rpx;
+  padding: 0 18rpx;
+  border: 1rpx solid var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12rpx;
+}
+
+.stats-item {
+  min-height: 110rpx;
+  border: 1rpx solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.stats-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-text-primary);
+  margin-bottom: 8rpx;
+}
+
+.stats-label {
+  font-size: 22rpx;
+  color: var(--color-text-tertiary);
+}
+
+@media screen and (min-width: 960px) {
+  .stats-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.record-loading-card {
+  text-align: center;
+}
+
+.record-loading-text {
+  font-size: 28rpx;
+  color: #4B5565;
+}

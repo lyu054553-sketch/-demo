@@ -1,0 +1,142 @@
+<view class="detail-page">
+  <view class="detail-navbar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="detail-navbar-inner" style="height: {{navHeight}}px;">
+      <view class="detail-nav-back" bindtap="goBack">‹</view>
+      <text class="detail-nav-title">{{pageTitle}}</text>
+      <view class="detail-nav-space" style="width: {{capsuleWidth}}px;"></view>
+    </view>
+  </view>
+
+  <view class="detail-content">
+    <view class="detail-patient-bar">当前查看：{{activePatientName}}</view>
+
+    <view wx:if="{{isLoading}}" class="detail-loading-card">
+      <text class="detail-loading-text">正在整理详情内容...</text>
+    </view>
+
+    <block wx:if="{{!isLoading && mode === 'organ' && organDetail}}">
+      <view class="detail-card hero">
+        <view class="detail-organ-head">
+          <view class="detail-organ-main">
+            <view class="detail-organ-icon-wrap">
+              <image class="detail-organ-icon" src="{{organDetail.image}}" mode="aspectFit"></image>
+            </view>
+            <view class="detail-organ-copy">
+              <text class="detail-card-title">{{organDetail.name}}</text>
+              <text class="detail-card-subtitle">{{organDetail.titleEn}} · 历史相关记录 {{organDetail.visitCount}} 次</text>
+            </view>
+          </view>
+          <text class="detail-badge">{{organDetail.latestDate}}</text>
+        </view>
+      </view>
+
+      <view class="detail-card">
+        <text class="detail-section-title">相关医生建议</text>
+        <view wx:if="{{organDetail.adviceList.length === 0}}" class="detail-empty-box">暂时还没有与该器官相关的医生建议。</view>
+        <view wx:for="{{organDetail.adviceList}}" wx:key="text" class="detail-advice-item">
+          <view class="detail-advice-dot"></view>
+          <view class="detail-advice-main">
+            <text class="detail-advice-text">{{item.text}}</text>
+            <text class="detail-advice-time">{{item.created_at}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-card">
+        <text class="detail-section-title">相关历史就诊记录</text>
+        <view wx:if="{{organDetail.visitCards.length === 0}}" class="detail-empty-box">之前的就诊记录里还没有命中这个器官。</view>
+
+        <view wx:for="{{organDetail.visitCards}}" wx:key="id" class="detail-history-item">
+          <view class="detail-history-top">
+            <text class="detail-history-date">{{item.created_at}}</text>
+            <text class="detail-history-status">{{item.status}}</text>
+          </view>
+          <text class="detail-history-title">主诉：{{item.complaint}}</text>
+          <text wx:if="{{item.duration}}" class="detail-history-line">持续时间：{{item.duration}}</text>
+          <text wx:if="{{item.symptomsText}}" class="detail-history-line">症状：{{item.symptomsText}}</text>
+          <text wx:if="{{item.mainIssue}}" class="detail-history-line">主要问题：{{item.mainIssue}}</text>
+          <text wx:if="{{item.relatedOrgansText}}" class="detail-history-line">相关器官：{{item.relatedOrgansText}}</text>
+
+          <view wx:if="{{item.doctorAdvice.length > 0}}" class="detail-mini-block">
+            <text class="detail-mini-title">医生建议</text>
+            <text wx:for="{{item.doctorAdvice}}" wx:key="index" class="detail-mini-line">{{item}}</text>
+          </view>
+
+          <view wx:if="{{item.recordPreview.length > 0}}" class="detail-mini-block">
+            <text class="detail-mini-title">就诊记录摘录</text>
+            <text wx:for="{{item.recordPreview}}" wx:key="index" class="detail-mini-line">{{item}}</text>
+          </view>
+
+          <view class="detail-button" bindtap="openVisitDetail" data-id="{{item.id}}">
+            查看本次就诊详情
+            <text class="detail-button-arrow">›</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:if="{{!isLoading && mode === 'visit' && visitDetail}}">
+      <view class="detail-card hero">
+        <text class="detail-card-title">本次就诊详情</text>
+        <text class="detail-card-subtitle">{{visitDetail.created_at}} · {{visitDetail.status}} · {{visitDetail.relation}} · {{visitDetail.patientName}}</text>
+      </view>
+
+      <view class="detail-card">
+        <text class="detail-section-title">就诊前信息</text>
+        <text class="detail-history-line">主诉：{{visitDetail.chiefComplaint}}</text>
+        <text wx:if="{{visitDetail.duration}}" class="detail-history-line">持续时间：{{visitDetail.duration}}</text>
+        <text wx:if="{{visitDetail.symptomsText}}" class="detail-history-line">症状：{{visitDetail.symptomsText}}</text>
+        <text wx:if="{{visitDetail.medicalHistoryText}}" class="detail-history-line">既往病史：{{visitDetail.medicalHistoryText}}</text>
+        <text wx:if="{{visitDetail.currentMedicationsText}}" class="detail-history-line">正在用药：{{visitDetail.currentMedicationsText}}</text>
+        <text wx:if="{{visitDetail.questionsText}}" class="detail-history-line">问题清单：{{visitDetail.questionsText}}</text>
+      </view>
+
+      <view class="detail-card">
+        <text class="detail-section-title">医生建议</text>
+        <view wx:if="{{visitDetail.doctorAdvice.length === 0}}" class="detail-empty-box">本次记录里还没有整理出明确的医生建议。</view>
+        <view wx:for="{{visitDetail.doctorAdvice}}" wx:key="index" class="detail-advice-item">
+          <view class="detail-advice-dot"></view>
+          <view class="detail-advice-main">
+            <text class="detail-advice-text">{{item}}</text>
+          </view>
+        </view>
+        <text wx:if="{{visitDetail.mainIssue}}" class="detail-history-line">主要问题：{{visitDetail.mainIssue}}</text>
+        <text wx:if="{{visitDetail.followUp}}" class="detail-history-line">复诊安排：{{visitDetail.followUp}}</text>
+      </view>
+
+      <view class="detail-card">
+        <text class="detail-section-title">就诊中记录</text>
+        <view wx:if="{{visitDetail.inVisitRecords.length === 0}}" class="detail-empty-box">这次就诊中还没有留下可回看的记录。</view>
+        <view wx:for="{{visitDetail.inVisitRecords}}" wx:key="index" class="detail-timeline-item">
+          <view class="detail-advice-dot"></view>
+          <text class="detail-timeline-text">{{item}}</text>
+        </view>
+      </view>
+
+      <view class="detail-card">
+        <text class="detail-section-title">检查 / 用药 / 注意事项</text>
+        <view wx:if="{{visitDetail.supplementalItems.length === 0}}" class="detail-empty-box">这次记录里暂时没有补充的检查、用药或注意事项。</view>
+        <view wx:for="{{visitDetail.supplementalItems}}" wx:key="label" class="detail-mini-block">
+          <text class="detail-mini-title">{{item.label}}</text>
+          <text class="detail-mini-line">{{item.text}}</text>
+        </view>
+      </view>
+
+      <view class="detail-card">
+        <text class="detail-section-title">相关器官</text>
+        <view wx:if="{{visitDetail.relatedOrgans.length === 0}}" class="detail-empty-box">暂时还没有从本次记录里识别出明确的相关器官。</view>
+        <view wx:if="{{visitDetail.relatedOrgans.length > 0}}" class="detail-organ-chip-list">
+          <view
+            wx:for="{{visitDetail.relatedOrgans}}"
+            wx:key="id"
+            class="detail-organ-chip"
+            bindtap="openOrganDetail"
+            data-organ-id="{{item.id}}"
+          >
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

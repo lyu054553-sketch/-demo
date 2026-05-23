@@ -1,0 +1,241 @@
+<block wx:if="{{renderNewUi}}">
+  <view class="summary-page">
+    <view class="summary-navbar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="summary-navbar-inner" style="height: {{navHeight}}px;">
+        <view class="summary-nav-back" bindtap="goBack">‹</view>
+        <text class="summary-nav-title">安心陪诊</text>
+        <view class="summary-nav-space" style="width: {{capsuleWidth}}px;"></view>
+      </view>
+    </view>
+
+    <view class="summary-progress-panel">
+      <view class="summary-progress-track">
+        <view class="summary-progress-fill full"></view>
+      </view>
+      <view class="summary-progress-text">
+        <text class="summary-progress-step">步骤 4 / 4</text>
+        <text class="summary-progress-title">就诊总结</text>
+      </view>
+    </view>
+
+    <view class="summary-content">
+      <view class="summary-card">
+        <view class="summary-card-head">
+          <view class="summary-card-icon">🫁</view>
+          <view class="summary-card-copy">
+            <text class="summary-card-title">AI 就诊摘要</text>
+            <text class="summary-card-subtitle">基于就诊记录自动生成</text>
+          </view>
+          <view class="summary-refresh" bindtap="generateSummary">重新生成</view>
+        </view>
+
+        <view class="summary-text-box">
+          <block wx:if="{{summaryParagraphs.length}}">
+            <text wx:for="{{summaryParagraphs}}" wx:key="index" class="summary-text-line">{{item}}</text>
+          </block>
+          <text wx:elif="{{isGenerating}}" class="summary-loading-text">正在生成就诊摘要...</text>
+          <text wx:else class="summary-loading-text">点击右上角重新生成，生成本次就诊总结。</text>
+        </view>
+      </view>
+
+      <view class="summary-card">
+        <view class="summary-section">
+          <view class="summary-section-head">
+            <view class="summary-dot blue"></view>
+            <text class="summary-section-title">主要问题</text>
+          </view>
+          <text class="summary-section-text">{{summary.main_issue || '患者主诉咳嗽、流清鼻涕、打喷嚏。'}}</text>
+        </view>
+
+        <view class="summary-divider"></view>
+
+        <view class="summary-section">
+          <view class="summary-section-head">
+            <view class="summary-dot purple"></view>
+            <text class="summary-section-title">医生建议</text>
+          </view>
+          <block wx:if="{{summary.doctor_notes && summary.doctor_notes.length}}">
+            <view wx:for="{{summary.doctor_notes}}" wx:key="index" class="summary-bullet-row">
+              <view class="summary-bullet"></view>
+              <text class="summary-section-text">{{item}}</text>
+            </view>
+          </block>
+          <block wx:else>
+            <view class="summary-bullet-row">
+              <view class="summary-bullet"></view>
+              <text class="summary-section-text">请遵医嘱用药</text>
+            </view>
+            <view class="summary-bullet-row">
+              <view class="summary-bullet"></view>
+              <text class="summary-section-text">注意休息，多喝水，清淡饮食</text>
+            </view>
+          </block>
+        </view>
+
+        <view class="summary-divider"></view>
+
+        <view class="summary-section">
+          <view class="summary-section-head">
+            <view class="summary-dot orange"></view>
+            <text class="summary-section-title">复诊安排</text>
+          </view>
+          <text class="summary-section-text">{{summary.follow_up || '如症状加重或持续不缓解，建议 3 天后复诊'}}</text>
+        </view>
+      </view>
+
+      <view class="summary-card">
+        <view class="summary-card-head compact">
+          <view class="summary-card-check">✓</view>
+          <text class="summary-card-title">后续待办</text>
+        </view>
+
+        <view class="summary-todo-box">
+          <view
+            wx:for="{{todoList}}"
+            wx:key="index"
+            class="summary-todo-row"
+            bindtap="toggleTodo"
+            data-index="{{index}}"
+          >
+            <view class="summary-todo-check {{item.completed ? 'checked' : ''}}">
+              <text wx:if="{{item.completed}}">✓</text>
+            </view>
+            <text class="summary-todo-text">{{item.text}}</text>
+          </view>
+          <view wx:if="{{!todoList || !todoList.length}}" class="summary-todo-row">
+            <view class="summary-todo-check checked"><text>✓</text></view>
+            <text class="summary-todo-text">请遵医嘱用药</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="summary-bottom-bar">
+      <view class="summary-bottom-buttons">
+        <view class="summary-bottom-button secondary" bindtap="goBack">上一步</view>
+        <view class="summary-bottom-button primary" bindtap="saveVisit">保存就诊记录</view>
+      </view>
+    </view>
+  </view>
+</block>
+<block wx:else>
+<view class="container">
+  <!-- Progress Bar -->
+  <view class="progress-container">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: 100%"></view>
+    </view>
+    <view class="progress-text">
+      <text>步骤 4 / 4</text>
+      <text>就诊后整理</text>
+    </view>
+  </view>
+
+  <!-- Generate Summary Button -->
+  <view class="card">
+    <view class="flex items-center gap-3">
+      <view class="flex items-center justify-center" style="width: 96rpx; height: 96rpx; background: #ecfdf5; border-radius: 24rpx; flex-shrink: 0;">
+        <text style="font-size: 48rpx;">✨</text>
+      </view>
+      <view style="flex: 1;">
+        <text class="section-subtitle">生成就诊摘要</text>
+        <text class="caption text-secondary" style="display: block;">AI 将根据就诊记录自动生成结构化摘要</text>
+      </view>
+    </view>
+    <view class="btn btn-success btn-large btn-block" bindtap="generateSummary" wx:if="{{!summary}}">
+      生成摘要
+    </view>
+    <view class="btn btn-secondary btn-large btn-block" bindtap="generateSummary" wx:if="{{summary}}">
+      🔄 重新生成
+    </view>
+  </view>
+
+  <!-- Summary Card -->
+  <view class="summary-card" wx:if="{{summary}}">
+    <text class="section-subtitle" style="margin-bottom: 24rpx;">📊 就诊摘要</text>
+    
+    <!-- Main Issue -->
+    <view class="summary-section">
+      <text class="summary-section-title">
+        <text style="color: #2563eb;">●</text> 主要问题
+      </text>
+      <text class="text">{{summary.main_issue}}</text>
+    </view>
+
+    <!-- Doctor Notes -->
+    <view class="summary-section" wx:if="{{summary.doctor_notes && summary.doctor_notes.length > 0}}">
+      <text class="summary-section-title">
+        <text style="color: #8b5cf6;">●</text> 医生建议
+      </text>
+      <view class="bullet-list">
+        <view class="bullet-item" wx:for="{{summary.doctor_notes}}" wx:key="index">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- Tests -->
+    <view class="summary-section" wx:if="{{summary.tests && summary.tests.length > 0}}">
+      <text class="summary-section-title">
+        <text style="color: #06b6d4;">●</text> 检查项目
+      </text>
+      <view class="bullet-list">
+        <view class="bullet-item" wx:for="{{summary.tests}}" wx:key="index">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- Medications -->
+    <view class="summary-section" wx:if="{{summary.medications && summary.medications.length > 0}}">
+      <text class="summary-section-title">
+        <text style="color: #10b981;">●</text> 用药信息
+      </text>
+      <view class="bullet-list">
+        <view class="bullet-item" wx:for="{{summary.medications}}" wx:key="index">{{item}}</view>
+      </view>
+    </view>
+
+    <!-- Follow Up -->
+    <view class="summary-section" wx:if="{{summary.follow_up}}">
+      <text class="summary-section-title">
+        <text style="color: #f59e0b;">●</text> 复诊安排
+      </text>
+      <text class="text">{{summary.follow_up}}</text>
+    </view>
+
+    <!-- Warnings -->
+    <view class="summary-section" wx:if="{{summary.warnings && summary.warnings.length > 0}}">
+      <text class="summary-section-title">
+        <text style="color: #ef4444;">●</text> 注意事项
+      </text>
+      <view class="bullet-list">
+        <view class="bullet-item" wx:for="{{summary.warnings}}" wx:key="index">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Todo List -->
+  <view class="card" wx:if="{{todoList && todoList.length > 0}}">
+    <text class="section-subtitle" style="margin-bottom: 16rpx;">✅ 后续待办</text>
+    <view wx:for="{{todoList}}" wx:key="index" class="todo-item" bindtap="toggleTodo" data-index="{{index}}">
+      <view class="todo-checkbox {{item.completed ? 'checked' : ''}}">
+        <text wx:if="{{item.completed}}" style="font-size: 24rpx;">✓</text>
+      </view>
+      <text class="todo-text {{item.completed ? 'completed' : ''}}">{{item.text}}</text>
+    </view>
+  </view>
+
+  <!-- Loading State -->
+  <view class="loading-container" wx:if="{{isGenerating}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">正在生成摘要...</text>
+  </view>
+
+  <!-- Action Buttons -->
+  <view class="flex gap-3" style="margin-top: 24rpx;">
+    <view class="btn btn-secondary btn-large" style="flex: 1;" bindtap="goBack">
+      上一步
+    </view>
+    <view class="btn btn-primary btn-large" style="flex: 2;" bindtap="saveVisit" wx:if="{{summary}}">
+      💾 保存就诊记录
+    </view>
+  </view>
+</view>
+</block>

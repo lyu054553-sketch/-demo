@@ -1,0 +1,66 @@
+<view class="container">
+  <!-- Progress Bar -->
+  <view class="progress-container">
+    <view class="progress-bar">
+      <view class="progress-fill" style="width: 75%"></view>
+    </view>
+    <view class="progress-text">
+      <text>步骤 3 / 4</text>
+      <text>就诊中记录</text>
+    </view>
+  </view>
+
+  <!-- Text Record -->
+  <view class="card">
+    <text class="section-subtitle">✏️ 文字记录</text>
+    <textarea class="textarea" placeholder="记录医生说的话或您的想法..." bindinput="onTextInput" value="{{textInput}}"></textarea>
+    <view class="btn btn-primary btn-large btn-block" style="margin-top: 24rpx;" bindtap="addTextRecord">
+      ➕ 添加文字记录
+    </view>
+  </view>
+
+  <!-- Voice Record -->
+  <view class="card">
+    <text class="section-subtitle">🎙️ 语音记录</text>
+    <view class="record-btn-container">
+      <view class="record-btn {{isRecording ? 'recording' : ''}}" bindtap="{{isRecording ? 'stopRecording' : 'startRecording'}}">
+        <text class="icon">{{isRecording ? '⏹' : '🎙'}}</text>
+      </view>
+      <text wx:if="{{recordingTime}}" class="record-timer">{{formatTime(recordingTime)}}</text>
+      <text class="record-hint">{{isRecording ? '点击停止录音' : '点击开始录音'}}</text>
+    </view>
+  </view>
+
+  <!-- Records Timeline -->
+  <view class="card" wx:if="{{records.length > 0}}">
+    <text class="section-subtitle">📜 记录时间轴</text>
+    <view class="timeline" style="margin-top: 24rpx;">
+      <view class="timeline-item {{item.type === 'text' ? 'text-record' : 'audio-record'}}" wx:for="{{records}}" wx:key="index">
+        <view class="timeline-content">
+          <view class="flex justify-between items-center mb-2">
+            <view class="timeline-type {{item.type === 'text' ? 'text' : 'audio'}}">{{item.type === 'text' ? '文字' : '语音'}}</view>
+            <text class="caption">{{item.timestamp}}</text>
+          </view>
+          <text class="text">{{item.content || item.transcript}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty State -->
+  <view class="empty-card" wx:if="{{records.length === 0}}">
+    <text style="font-size: 80rpx; display: block; margin-bottom: 16rpx;">📝</text>
+    <text class="text text-secondary">暂无就诊记录</text>
+    <text class="caption" style="display: block; margin-top: 8rpx;">使用文字或语音记录就诊内容</text>
+  </view>
+
+  <!-- Action Buttons -->
+  <view class="flex gap-3" style="margin-top: 24rpx;">
+    <view class="btn btn-secondary btn-large" style="flex: 1;" bindtap="goBack">
+      上一步
+    </view>
+    <view class="btn btn-primary btn-large" style="flex: 2;" bindtap="nextStep">
+      下一步：生成摘要
+    </view>
+  </view>
+</view>

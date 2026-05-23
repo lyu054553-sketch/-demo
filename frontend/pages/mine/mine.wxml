@@ -1,0 +1,228 @@
+<view class="mine-page">
+  <view class="mine-navbar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="mine-navbar-inner" style="height: {{navHeight}}px;">
+      <view class="mine-nav-back" bindtap="goBack">‹</view>
+      <text class="mine-nav-title">我的</text>
+      <view class="mine-nav-space" style="width: {{capsuleWidth}}px;"></view>
+    </view>
+  </view>
+
+  <view class="mine-content">
+    <view class="mine-profile-card">
+      <view class="mine-profile-main">
+        <view class="mine-avatar-wrap">
+          <image wx:if="{{userProfile.avatarUrl}}" class="mine-avatar" src="{{userProfile.avatarUrl}}" mode="aspectFill"></image>
+          <view wx:else class="mine-avatar mine-avatar-fallback">{{avatarText}}</view>
+        </view>
+        <view class="mine-profile-copy">
+          <text class="mine-profile-name">{{userProfile.nickName}}</text>
+          <text class="mine-profile-note">{{userProfile.tagline}}</text>
+          <view class="mine-stat-row">
+            <view class="mine-stat-pill">就诊 {{visitCount}} 次</view>
+            <view class="mine-stat-pill">档案 {{profileCompletion}}%</view>
+            <view class="mine-stat-pill">{{activePatientName}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="mine-edit-btn" bindtap="syncWechatProfile">同步微信信息</view>
+    </view>
+
+    <view class="mine-card">
+      <view class="mine-card-head">
+        <view>
+          <text class="mine-card-title">就诊人管理</text>
+          <text class="mine-card-subtitle">切换后，首页和档案页将优先展示对应就诊人的记录</text>
+        </view>
+        <view class="mine-card-action" bindtap="addPatient">添加</view>
+      </view>
+      <view class="mine-patient-list">
+        <view
+          wx:for="{{patientProfiles}}"
+          wx:key="id"
+          class="mine-patient-item {{item.active ? 'active' : ''}}"
+          bindtap="selectPatient"
+          data-id="{{item.id}}"
+        >
+          <view class="mine-patient-main">
+            <text class="mine-patient-name">{{item.name}}</text>
+            <text class="mine-patient-meta">{{item.relation}} · 档案完整度 {{item.completion}}%</text>
+          </view>
+          <view class="mine-patient-side">
+            <text class="mine-patient-count">{{item.visitCount}} 次</text>
+            <text class="mine-patient-state">{{item.active ? '当前查看' : '点击切换'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="mine-card">
+      <view class="mine-card-head">
+        <view>
+          <text class="mine-card-title">家庭共享与温暖</text>
+          <text class="mine-card-subtitle">把健康近况有选择地分享给家人，也接住来自他们的鼓励</text>
+        </view>
+        <view class="mine-card-action" bindtap="openFamily">进入</view>
+      </view>
+
+      <view class="mine-family-banner">
+        <text class="mine-family-banner-title">{{familySharingEnabled ? '家庭共享已开启' : '家庭共享已关闭'}}</text>
+        <text class="mine-family-banner-desc">{{latestFamilyStatus}}</text>
+      </view>
+
+      <view class="mine-family-pills">
+        <view class="mine-family-pill">家人 {{familyMemberCount}} 位</view>
+        <view class="mine-family-pill warm">未读温暖 {{unreadWarmCount}}</view>
+      </view>
+
+      <view class="mine-family-actions">
+        <view class="mine-family-action primary" bindtap="openFamily">家庭管理</view>
+        <view class="mine-family-action" bindtap="openFamilyFeed">家庭动态</view>
+      </view>
+    </view>
+
+    <view class="mine-card">
+      <view class="mine-card-head">
+        <view>
+          <text class="mine-card-title">共享授权管理</text>
+          <text class="mine-card-subtitle">支持全部档案 / 仅某次就诊 / 仅摘要</text>
+        </view>
+        <view class="mine-card-action" bindtap="createShare">新增授权</view>
+      </view>
+
+      <view class="mine-share-group">
+        <text class="mine-group-title">我共享给谁</text>
+        <view wx:if="{{outgoingShares.length === 0}}" class="mine-empty-box">还没有共享中的授权</view>
+        <view wx:for="{{outgoingShares}}" wx:key="id" class="mine-share-item">
+          <view class="mine-share-main">
+            <text class="mine-share-name">{{item.name}}</text>
+            <text class="mine-share-meta">{{item.scope}} · {{item.expiresText}}</text>
+          </view>
+          <view class="mine-share-right">
+            <text class="mine-share-tag">{{item.relation}}</text>
+            <text class="mine-share-link" bindtap="revokeShare" data-id="{{item.id}}">关闭</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="mine-share-group">
+        <text class="mine-group-title">谁共享给我</text>
+        <view wx:if="{{incomingShares.length === 0}}" class="mine-empty-box">暂无他人授权给你的档案</view>
+        <view wx:for="{{incomingShares}}" wx:key="id" class="mine-share-item">
+          <view class="mine-share-main">
+            <text class="mine-share-name">{{item.name}}</text>
+            <text class="mine-share-meta">{{item.scope}} · {{item.expiresText}}</text>
+          </view>
+          <view class="mine-share-right">
+            <text class="mine-share-tag">{{item.relation}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="mine-card">
+      <text class="mine-card-title">数据管理</text>
+      <view class="mine-menu-list">
+        <view class="mine-menu-item" bindtap="handleDataAction" data-key="export">
+          <view>
+            <text class="mine-menu-title">就诊记录导出</text>
+            <text class="mine-menu-desc">支持生成 PDF 或分享长图</text>
+          </view>
+          <text class="mine-menu-extra">{{visitCount}} 条</text>
+        </view>
+        <view class="mine-menu-item" bindtap="handleDataAction" data-key="audio">
+          <view>
+            <text class="mine-menu-title">语音记录管理</text>
+            <text class="mine-menu-desc">列出所有录音，支持播放 / 删除</text>
+          </view>
+          <text class="mine-menu-extra">{{audioCount}} 条</text>
+        </view>
+        <view class="mine-menu-item" bindtap="handleDataAction" data-key="ocr">
+          <view>
+            <text class="mine-menu-title">OCR 识别历史</text>
+            <text class="mine-menu-desc">历次报告识别结果归档</text>
+          </view>
+          <text class="mine-menu-extra">{{ocrCount}} 条</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="mine-card">
+      <text class="mine-card-title">设置</text>
+      <view class="mine-setting-row">
+        <view>
+          <text class="mine-menu-title">复诊提醒</text>
+          <text class="mine-menu-desc">按就诊人维度管理提醒</text>
+        </view>
+        <switch color="#2563EB" checked="{{settings.revisitReminder}}" bindchange="onRevisitReminderChange"></switch>
+      </view>
+      <view class="mine-setting-row">
+        <view>
+          <text class="mine-menu-title">用药提醒</text>
+          <text class="mine-menu-desc">温和提醒，不高频打扰</text>
+        </view>
+        <switch color="#2563EB" checked="{{settings.medicationReminder}}" bindchange="onMedicationReminderChange"></switch>
+      </view>
+      <view class="mine-setting-row">
+        <view>
+          <text class="mine-menu-title">本地加密</text>
+          <text class="mine-menu-desc">优先保护健康数据本地存储</text>
+        </view>
+        <switch color="#2563EB" checked="{{settings.localEncrypt}}" bindchange="onLocalEncryptChange"></switch>
+      </view>
+      <view class="mine-menu-item no-border" bindtap="clearCache">
+        <view>
+          <text class="mine-menu-title">清除缓存</text>
+          <text class="mine-menu-desc">仅清除草稿与临时缓存，不删正式记录</text>
+        </view>
+        <text class="mine-menu-link">清理</text>
+      </view>
+    </view>
+
+    <view class="mine-card">
+      <text class="mine-card-title">帮助与反馈</text>
+      <view class="mine-menu-list">
+        <view class="mine-menu-item" bindtap="showGuide">
+          <view>
+            <text class="mine-menu-title">使用指南</text>
+            <text class="mine-menu-desc">快速了解如何创建与管理就诊记录</text>
+          </view>
+          <text class="mine-menu-link">查看</text>
+        </view>
+        <view class="mine-menu-item" bindtap="showFaq">
+          <view>
+            <text class="mine-menu-title">FAQ</text>
+            <text class="mine-menu-desc">常见问题与说明</text>
+          </view>
+          <text class="mine-menu-link">查看</text>
+        </view>
+        <view class="mine-menu-item" bindtap="showFeedback">
+          <view>
+            <text class="mine-menu-title">意见反馈</text>
+            <text class="mine-menu-desc">告诉我们你的使用感受</text>
+          </view>
+          <text class="mine-menu-link">反馈</text>
+        </view>
+        <view class="mine-menu-item no-border" bindtap="showAbout">
+          <view>
+            <text class="mine-menu-title">关于我们 / 免责声明</text>
+            <text class="mine-menu-desc">本项目不提供诊断建议，不能替代医生</text>
+          </view>
+          <text class="mine-menu-link">查看</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="mine-tabbar">
+    <view
+      wx:for="{{mineTabs}}"
+      wx:key="key"
+      class="mine-tab-item"
+      bindtap="handleTab"
+      data-key="{{item.key}}"
+    >
+      <text class="mine-tab-icon {{item.active ? 'active' : ''}}">{{item.icon}}</text>
+      <text class="mine-tab-label {{item.active ? 'active' : ''}}">{{item.label}}</text>
+    </view>
+  </view>
+</view>

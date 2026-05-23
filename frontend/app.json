@@ -1,0 +1,22 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/mine/mine",
+    "pages/family-home/index",
+    "pages/family-feed/family-feed",
+    "pages/record-detail/index",
+    "pages/pre-visit/pre-visit",
+    "pages/visit-brief/visit-brief",
+    "pages/in-visit/in-visit",
+    "pages/post-visit/post-visit",
+    "pages/records/records"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "安心陪诊",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "cloud": true
+}

@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.trae/
+.workbuddy/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables
+.env
+
+# Node modules
+node_modules/
+
+# WeChat Mini Program
+*.wxapkg
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Audio recordings (user data)
+audio_files/
+audio_segments/
+*.mp3
+*.aac
+
+# Binary blobs
+*.b64
+
+# Build artifacts
+dist/
+
+# Non-project directories
+temp-app/
+react-preview/
+slides/
+
+# Private config (user-specific editor state)
+project.private.config.json
+
+# Office temp files
+~$*.docx
+~$*.pptx
+~$*.xlsx

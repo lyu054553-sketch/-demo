@@ -1,0 +1,403 @@
+.mine-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 32%),
+    linear-gradient(180deg, #f7f9fe 0%, #f6f8fc 100%);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 160rpx);
+}
+
+.mine-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16rpx);
+}
+
+.mine-navbar-inner {
+  display: grid;
+  grid-template-columns: 88rpx 1fr auto;
+  align-items: center;
+  padding: 0 24rpx;
+}
+
+.mine-nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  color: #111827;
+}
+
+.mine-nav-title {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #111827;
+}
+
+.mine-content {
+  padding: 24rpx;
+}
+
+.mine-profile-card,
+.mine-card {
+  border-radius: 30rpx;
+  background: #ffffff;
+  box-shadow: 0 16rpx 36rpx rgba(15, 23, 42, 0.06);
+}
+
+.mine-profile-card {
+  padding: 28rpx;
+  background: linear-gradient(135deg, #fdfefe 0%, #f7fbff 100%);
+}
+
+.mine-profile-main {
+  display: flex;
+  align-items: center;
+}
+
+.mine-avatar-wrap {
+  margin-right: 20rpx;
+}
+
+.mine-avatar,
+.mine-avatar-fallback {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 56rpx;
+}
+
+.mine-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb 0%, #5a92ff 100%);
+  color: #ffffff;
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.mine-profile-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.mine-profile-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.mine-profile-note {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+.mine-stat-row {
+  margin-top: 16rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.mine-stat-pill {
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  background: #eef4ff;
+  color: #2563eb;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.mine-edit-btn,
+.mine-card-action,
+.mine-menu-link,
+.mine-share-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mine-edit-btn {
+  margin-top: 22rpx;
+  height: 80rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(135deg, #2b6ef3 0%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.mine-card {
+  margin-top: 24rpx;
+  padding: 26rpx;
+}
+
+.mine-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.mine-card-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #111827;
+}
+
+.mine-card-subtitle {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #8a93a4;
+}
+
+.mine-card-action {
+  min-width: 108rpx;
+  height: 64rpx;
+  padding: 0 18rpx;
+  border-radius: 18rpx;
+  background: #eef4ff;
+  color: #2563eb;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.mine-patient-list,
+.mine-menu-list {
+  margin-top: 20rpx;
+}
+
+.mine-patient-item,
+.mine-menu-item,
+.mine-share-item,
+.mine-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid #eef1f6;
+}
+
+.mine-patient-item:last-child,
+.mine-menu-item:last-child,
+.mine-share-item:last-child,
+.mine-setting-row:last-child,
+.mine-menu-item.no-border {
+  border-bottom: none;
+}
+
+.mine-patient-item.active {
+  background: linear-gradient(180deg, #f8fbff 0%, #f2f7ff 100%);
+  border-radius: 24rpx;
+  padding: 22rpx 18rpx;
+  border-bottom: none;
+  margin-bottom: 12rpx;
+}
+
+.mine-patient-main,
+.mine-share-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.mine-patient-name,
+.mine-share-name,
+.mine-menu-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #111827;
+}
+
+.mine-patient-meta,
+.mine-share-meta,
+.mine-menu-desc {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  line-height: 1.6;
+  color: #8a93a4;
+}
+
+.mine-patient-side,
+.mine-share-right {
+  margin-left: 18rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.mine-patient-count,
+.mine-menu-extra {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.mine-patient-state {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #8a93a4;
+}
+
+.mine-share-group + .mine-share-group {
+  margin-top: 22rpx;
+}
+
+.mine-family-banner {
+  margin-top: 20rpx;
+  padding: 22rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(135deg, #fff7f3 0%, #fffdfb 100%);
+}
+
+.mine-family-banner-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.mine-family-banner-desc {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  line-height: 1.7;
+  color: #8a93a4;
+}
+
+.mine-family-pills {
+  margin-top: 18rpx;
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.mine-family-pill {
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  background: #fff1e8;
+  color: #e36a54;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.mine-family-pill.warm {
+  background: #ffe8f0;
+  color: #d95f8a;
+}
+
+.mine-family-actions {
+  margin-top: 18rpx;
+  display: flex;
+  gap: 14rpx;
+}
+
+.mine-family-action {
+  flex: 1;
+  height: 78rpx;
+  border-radius: 20rpx;
+  background: #f5f7fb;
+  color: #2563eb;
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mine-family-action.primary {
+  background: linear-gradient(135deg, #ff907b 0%, #ff735d 100%);
+  color: #ffffff;
+}
+
+.mine-group-title {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #475467;
+}
+
+.mine-empty-box {
+  margin-top: 14rpx;
+  padding: 24rpx;
+  border-radius: 22rpx;
+  background: #f8fafc;
+  color: #98a2b3;
+  font-size: 24rpx;
+}
+
+.mine-share-tag {
+  padding: 8rpx 14rpx;
+  border-radius: 999rpx;
+  background: #eef4ff;
+  color: #2563eb;
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.mine-share-link,
+.mine-menu-link {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  color: #2563eb;
+}
+
+.mine-menu-link {
+  margin-top: 0;
+  min-width: 70rpx;
+  height: 48rpx;
+  border-radius: 14rpx;
+  background: #f5f7fb;
+}
+
+.mine-setting-row {
+  align-items: flex-start;
+}
+
+.mine-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ffffff;
+  border-radius: 28rpx 28rpx 0 0;
+  padding: 18rpx 20rpx calc(env(safe-area-inset-bottom) + 16rpx);
+  box-shadow: 0 -10rpx 28rpx rgba(15, 23, 42, 0.05);
+  display: flex;
+  justify-content: space-between;
+  z-index: 20;
+}
+
+.mine-tab-item {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mine-tab-icon {
+  font-size: 36rpx;
+  line-height: 1;
+  color: #9aa5b5;
+}
+
+.mine-tab-label {
+  margin-top: 8rpx;
+  font-size: 20rpx;
+  color: #9aa5b5;
+}
+
+.mine-tab-icon.active,
+.mine-tab-label.active {
+  color: #2563eb;
+  font-weight: 600;
+}
